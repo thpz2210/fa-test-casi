@@ -1,0 +1,132 @@
+\documentclass[
+  12pt,                 % Standard-Schriftgröße für Facharbeiten (ggf. auf 11pt anpassen)
+  a4paper,              % Papierformat
+  ngerman,              % Neue deutsche Rechtschreibung
+  bibliography=totoc,   % Literaturverzeichnis im Inhaltsverzeichnis aufführen
+  parskip=half          % Halbe Leerzeile zwischen Absätzen statt Einrückung
+]{scrartcl}
+
+% --- Sprache & Zeichenkodierung ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{csquotes}   % Korrekte deutsche Anführungszeichen
+
+% --- Seitenränder & Zeilenabstand (typische Schulvorgaben) ---
+\usepackage[left=3.0cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing         % 1,5-facher Zeilenabstand
+
+% --- Physik & Mathematik ---
+\usepackage{amsmath, amssymb}
+\usepackage[
+  locale = DE,          % Komma als Dezimaltrennzeichen (z. B. 9,81 m/s²)
+  per-mode = fraction   % Brüche bei Einheiten (oder 'symbol' für m/s)
+]{siunitx}
+
+% --- Grafiken & Tabellen ---
+\usepackage{graphicx}
+\graphicspath{{bilder/}}
+\usepackage{booktabs}   % Professionelle Tabellenlinien
+\usepackage{float}      % Bessere Positionierung von Abbildungen ([H])
+
+% --- Literaturverzeichnis ---
+\usepackage[
+  backend=biber,
+  style=numeric,        % Nummerierte Zitate [1] (alternativ: 'authoryear')
+  sorting=nyt
+]{biblatex}
+\addbibresource{literatur.bib}
+
+% --- Klickbare Links & Querverweise (immer am Ende laden) ---
+\usepackage[hidelinks]{hyperref}
+\usepackage[ngerman]{cleveref}
+
+% ====================================================================
+\begin{document}
+
+% --- Deckblatt ---
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\large Name des Gymnasiums \par}
+    {\large Schuljahr 2026/2027 -- Leistungskurs Physik \par}
+    \vspace{3cm}
+    {\Large \textbf{Facharbeit} \par}
+    \vspace{0.8cm}
+    {\Huge \textbf{Titel der physikalischen Untersuchung} \par}
+    \vspace{0.5cm}
+    {\large Untertitel oder präzisierte Forschungsfrage \par}
+    \vfill
+    \begin{flushleft}
+        \begin{tabular}{ll}
+            \textbf{Verfasser:}            & Vorname Nachname (Klasse 12) \\
+            \textbf{Betreuende Lehrkraft:} & Herr/Frau Musterlehrer       \\
+            \textbf{Abgabedatum:}          & \today                       \\
+        \end{tabular}
+    \end{flushleft}
+    \vspace{1cm}
+\end{titlepage}
+
+% --- Inhaltsverzeichnis ---
+\tableofcontents
+\newpage
+
+% --- Hauptteil ---
+\section{Einleitung}
+In dieser Facharbeit wird untersucht, wie sich die Periodendauer eines Fadenpendels in Abhängigkeit von der Fadenlänge verhält \cite{demtroeder2018}.
+
+\section{Physikalische Grundlagen}
+Für kleine Auslenkwinkel $\varphi$ gilt für die Schwingungsdauer $T$ eines mathematischen Pendels der Länge $l$ im Schwerefeld der Erde ($g \approx \SI{9,81}{\meter\per\second\squared}$):
+
+\begin{equation}
+    T = 2\pi \sqrt{\frac{l}{g}}
+    \label{eq:pendel}
+\end{equation}
+
+Wie in \cref{eq:pendel} zu erkennen ist, hängt die Periodendauer bei kleinen Winkeln nicht von der Masse $m$ des Pendelkörpers ab \cite{ptb_si}.
+
+\section{Experimenteller Aufbau und Durchführung}
+% Beispiel für das Einbinden eines Bildes (sobald eine Datei im Ordner bilder/ liegt):
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.7\textwidth]{versuchsaufbau.png}
+%   \caption{Schematischer Versuchsaufbau des Fadenpendels.}
+%   \label{fig:aufbau}
+% \end{figure}
+
+\section{Auswertung und Fehlerbetrachtung}
+Hier folgt die Darstellung der Messwerte in Tabellenform:
+
+\begin{table}[H]
+    \centering
+    \caption{Beispielhafte Messwerte der Periodendauer.}
+    \label{tab:messwerte}
+    \begin{tabular}{S[table-format=1.2] S[table-format=1.2]}
+        \toprule
+        {Fadenlänge $l$ in \si{\meter}} & {Periodendauer $T$ in \si{\second}} \\
+        \midrule
+        0,25                            & 1,01                                \\
+        0,50                            & 1,42                                \\
+        1,00                            & 2,01                                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Fazit}
+Zusammenfassung der Ergebnisse und Beantwortung der Leitfrage.
+
+% --- Literaturverzeichnis ---
+\newpage
+\printbibliography
+
+% --- Selbstständigkeitserklärung ---
+\newpage
+\section*{Selbstständigkeitserklärung}
+Hiermit versichere ich, dass ich die vorliegende Facharbeit selbstständig und ohne fremde Hilfe verfasst und keine anderen als die angegebenen Hilfsmittel verwendet habe. Die Stellen der Arbeit, die dem Wortlaut oder dem Sinn nach anderen Werken entnommen wurden, sind in jedem einzelnen Fall unter Angabe der Quelle deutlich als Entlehnung kenntlich gemacht.
+
+\vspace{2cm}
+\noindent Ort, den \today \hfill \rule{6cm}{0.4pt} \\
+\hspace*{9.8cm} {\small Unterschrift}
+
+\end{document}
