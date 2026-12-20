@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{amsmath}
+\usepackage{siunitx}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Elastischer Stoß}\\[2mm]
+    {\small Ein einfaches Beispiel für einen eindimensionalen Stoß}
+\end{center}
+
+\section*{Prinzip}
+Beim elastischen Stoß bleiben sowohl der Gesamtimpuls als auch die
+Gesamtenergie erhalten. Die kinetische Energie wird nicht in Wärme,
+Verformung oder Schall umgewandelt.
+
+\begin{align}
+    m_1u_1+m_2u_2 & = m_1v_1+m_2v_2
+                  &                                     & \text{Impulserhaltung}  \\[2mm]
+    \frac12 m_1u_1^2+\frac12 m_2u_2^2
+                  & = \frac12 m_1v_1^2+\frac12 m_2v_2^2
+                  &                                     & \text{Energieerhaltung}
+\end{align}
+
+Dabei sind $m_i$ die Massen, \(u_i\) die Geschwindigkeiten vor dem Stoß
+und \(v_i\) die Geschwindigkeiten danach.
+
+\section*{Geschwindigkeiten nach dem Stoß}
+Für einen geraden, elastischen Stoß in einer Dimension gilt:
+\[
+    \boxed{
+        v_1=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},
+        \qquad
+        v_2=\frac{(m_2-m_1)u_2+2m_1u_1}{m_1+m_2}
+    }
+\]
+
+\section*{Zahlenbeispiel}
+Eine Masse \(m_1=\SI{2}{kg}\) trifft mit \(u_1=\SI{3}{m/s}\) auf eine
+ruhende Masse \(m_2=\SI{1}{kg}\), also \(u_2=\SI{0}{m/s}\).
+
+\[
+    v_1=\frac{(2-1)\cdot3+2\cdot1\cdot0}{2+1}
+    =\SI{1}{m/s},
+    \qquad
+    v_2=\frac{(1-2)\cdot0+2\cdot2\cdot3}{2+1}
+    =\SI{4}{m/s}
+\]
+
+\subsection*{Kontrollrechnung}
+\[
+    p_{\text{vor}}=2\cdot3+1\cdot0=\SI{6}{kg\,m/s},
+    \qquad
+    p_{\text{nach}}=2\cdot1+1\cdot4=\SI{6}{kg\,m/s}
+\]
+\[
+    E_{\text{vor}}=\frac12\cdot2\cdot3^2=\SI{9}{J},
+    \qquad
+    E_{\text{nach}}=\frac12\cdot2\cdot1^2+\frac12\cdot1\cdot4^2
+    =\SI{9}{J}
+\]
+
+\smallskip
+\textbf{Interpretation:} Masse 1 wird auf \SI{1}{m/s} abgebremst,
+während Masse 2 auf \SI{4}{m/s} beschleunigt wird. Impuls und Energie
+bleiben erhalten.
+
+\end{document}
